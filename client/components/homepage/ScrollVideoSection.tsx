@@ -189,8 +189,12 @@ export default function ScrollVideoSection() {
         // If user landed mid-page (browser scroll restoration), don't lock at all
         if (isUserPastVideoSection()) return;
 
+        // Lock Lenis while buffering intro frames on initial load
+        document.documentElement.setAttribute("data-lenis-locked", "true");
+
         // Safety timeout: force-unlock scrolling after 15 seconds no matter what
         const safetyTimer = setTimeout(() => {
+            document.documentElement.removeAttribute("data-lenis-locked");
             window.removeEventListener('wheel', preventScroll);
             window.removeEventListener('touchmove', preventScroll);
             window.removeEventListener('keydown', preventKeys);
@@ -219,6 +223,7 @@ export default function ScrollVideoSection() {
 
         return () => {
             clearTimeout(safetyTimer);
+            document.documentElement.removeAttribute("data-lenis-locked");
             window.removeEventListener('wheel', preventScroll);
             window.removeEventListener('touchmove', preventScroll);
             window.removeEventListener('keydown', preventKeys);

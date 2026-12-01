@@ -123,6 +123,7 @@ export default function ChatWindow({ otherUserId, orderId, onBack }: ChatWindowP
  {/* Messages Feed */}
  <div 
  ref={scrollRef}
+ data-lenis-prevent
  className="flex-1 overflow-y-auto p-6 space-y-6 scroll-smooth"
  >
  {messages.length === 0 ? (

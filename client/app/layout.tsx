@@ -12,6 +12,7 @@ import CookieConsent from "@/components/ui/CookieConsent";
 import { I18nProvider } from "@/components/i18n/I18nProvider";
 import CinematicPreloader from "@/components/ui/CinematicPreloader";
 import GlobalLoadingIndicator from "@/components/ui/GlobalLoadingIndicator";
+import SmoothScrollProvider from "@/components/ui/SmoothScrollProvider";
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
@@ -103,16 +104,18 @@ export default function RootLayout({
         <I18nProvider>
           <ThemeProvider>
             <AuthProvider>
-              <GlobalLoadingIndicator />
-              <SkipToContent />
-              <CinematicPreloader />
-              <main id="main-content">
-                {children}
-              </main>
-              <Toaster position="top-right" richColors />
-              <CommandMenu />
-              <CookieConsent />
-              <Analytics />
+              <SmoothScrollProvider>
+                <GlobalLoadingIndicator />
+                <SkipToContent />
+                <CinematicPreloader />
+                <main id="main-content">
+                  {children}
+                </main>
+                <Toaster position="top-right" richColors />
+                <CommandMenu />
+                <CookieConsent />
+                <Analytics />
+              </SmoothScrollProvider>
             </AuthProvider>
           </ThemeProvider>
         </I18nProvider>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Lenis from "lenis";
 import { LegalSection } from "@/content/legal/types";
 import { cn } from "@/lib/utils";
 import { List, X } from "lucide-react";
@@ -43,7 +44,12 @@ export default function LegalToc({ sections }: LegalTocProps) {
     setIsSheetOpen(false);
     const element = document.getElementById(slug);
     if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
+      const lenis = Lenis.get(document.documentElement);
+      if (lenis) {
+        lenis.scrollTo(element);
+      } else {
+        element.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
       history.pushState(null, "", `#${slug}`);
     }
   };
