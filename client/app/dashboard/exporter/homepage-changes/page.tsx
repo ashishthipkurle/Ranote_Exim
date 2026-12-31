@@ -15,6 +15,7 @@ import {
   HardDriveDownload,
 } from "lucide-react";
 import { toast } from "sonner";
+import AdVideosManager from "@/components/admin/AdVideosManager";
 
 export default function HomePageChangesPage() {
   const [showHeroVideo, setShowHeroVideo] = useState<boolean>(true);
@@ -306,6 +307,11 @@ export default function HomePageChangesPage() {
             When you switch the button to <strong>OFF</strong>, the server stops sending the top video element to visitors. The homepage opens immediately with your company brand logo, navigation links, and the &ldquo;EXPORTING INDIA&apos;S QUALITY TO THE WORLD&rdquo; hero banner. Any visitor who visits the site will immediately get the fastest possible load speed.
           </p>
         </div>
+      </div>
+
+      {/* ─── Landing Screen Ad Videos Upload & Loop Control ─── */}
+      <div className="pt-4 border-t border-[#F0ECE0]">
+        <AdVideosManager />
       </div>
     </div>
   );

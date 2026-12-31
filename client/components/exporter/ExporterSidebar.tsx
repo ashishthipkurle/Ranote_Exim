@@ -18,6 +18,7 @@ import {
   Ship,
   Monitor,
   SlidersHorizontal,
+  Film,
 } from "lucide-react";
 import {
   Sidebar,
@@ -61,6 +62,7 @@ export default function ExporterSidebar({ basePath }: { basePath: string }) {
     ...(isAdmin ? [
       { href: `${basePath}/users`, labelKey: "sidebar.registry", defaultLabel: "Registry", icon: ShieldCheck },
       { href: `${basePath}/showcase`, labelKey: "sidebar.showcase", defaultLabel: "Showcase", icon: Monitor },
+      { href: `${basePath}/ad-videos`, labelKey: "sidebar.ad_videos", defaultLabel: "Ad Videos", icon: Film },
       { href: `${basePath}/homepage-changes`, labelKey: "sidebar.homepage_changes", defaultLabel: "Home Page Changes", icon: SlidersHorizontal },
     ] : []),
     { href: `${basePath}/suppliers`, labelKey: "sidebar.dealers", defaultLabel: "Dealers", icon: Handshake, badgeCount: counts.dealers },

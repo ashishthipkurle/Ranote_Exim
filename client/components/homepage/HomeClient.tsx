@@ -19,12 +19,18 @@ import ScrollVideoSection from "@/components/homepage/ScrollVideoSection";
 import MissionScrollSection from "@/components/homepage/MissionScrollSection";
 import HomeMobile from "@/components/homepage/HomeMobile";
 import SriLankaCampaign from "@/components/homepage/SriLankaCampaign";
+import AdVideoSpotlight from "@/components/homepage/AdVideoSpotlight";
+import type { HomeAdVideoDTO } from "@/lib/types";
 
 interface HomeClientProps {
   initialShowHeroVideo?: boolean;
+  initialAdVideos?: HomeAdVideoDTO[];
 }
 
-export default function HomeClient({ initialShowHeroVideo = true }: HomeClientProps) {
+export default function HomeClient({
+  initialShowHeroVideo = true,
+  initialAdVideos = [],
+}: HomeClientProps) {
   const { user, loading } = useAuth();
   const router = useRouter();
   const [showHeroVideo, setShowHeroVideo] = useState<boolean>(initialShowHeroVideo);
@@ -140,6 +146,9 @@ export default function HomeClient({ initialShowHeroVideo = true }: HomeClientPr
       <div className="block md:hidden">
         <HomeMobile />
       </div>
+
+      {/* ─── Floating Control-Free Ad Screen (Desktop & Mobile) ─── */}
+      <AdVideoSpotlight initialVideos={initialAdVideos} />
     </div>
   );
 }

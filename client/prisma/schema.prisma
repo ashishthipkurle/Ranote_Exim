@@ -606,3 +606,21 @@ model PrivacyRequest {
   @@index([userId])
   @@map("privacy_requests")
 }
+
+model HomeAdVideo {
+  id         String   @id @default(uuid())
+  title      String
+  subtitle   String?
+  videoUrl   String
+  publicId   String?
+  ctaText    String?
+  ctaLink    String?
+  orderIndex Int      @default(0)
+  isActive   Boolean  @default(true)
+  duration   Float?
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  @@index([isActive, orderIndex])
+  @@map("home_ad_videos")
+}
